@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>ZamSkaa Store</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+}
+
+header {
+    background: #1e293b;
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.card {
+    background: #1e293b;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    background: #22c55e;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.game-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.game-list button {
+    background: #334155;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.game-list button:hover {
+    background: #22c55e;
+}
+
+.status {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.waiting { background: orange; }
+.success { background: green; }
+
+small { color: #cbd5f5; }
+</style>
+</head>
+
+<body>
+
+<header>ZamSkaa Store - Top Up Game [ BETA ]</header>
+
+<div class="container">
+<div class="card">
+
+<h3>Pilih Game</h3>
+
+<div class="game-list">
+    <button onclick="pilihGame('ff')">😹 Free Fire<br><small>Diamond</small></button>
+    <button onclick="pilihGame('mlbb')">🐉 MLBB<br><small>Diamond + Server</small></button>
+    <button onclick="pilihGame('hok')">👑 HOK<br><small>Token</small></button>
+    <button onclick="pilihGame('roblox via 5-7 hari')">🧱 Roblox via 5-7hari<br><small>Robux (Username)</small></button>
+    <button onclick="pilihGame('pubg')">🔫 PUBG<br><small>UC</small></button>
+</div>
+
+<div id="formArea"></div>
+
+<h3>Payment DANA</h3>
+<p>Nomor: <b>083853571288 Salin nomor dana nya lalu buka hotelmurah dan pilih dana</b></p>
+<p>Pesan: <b> Roblox masih tahap penyelesaian🙏, Tunggu ya :)</b></p>
+<p>By: ZamSkaa✅</b></p>
+<p>TikTok: xyzm992✅</b></p>
+
+<button onclick="bayar()">Bayar Sekarang</button>
+
+<div id="status"></div>
+
+</div>
+</div>
+
+<script>
+let selectedGame = "";
+
+function pilihGame(game) {
+    selectedGame = game;
+    let form = "";
+
+    if (game === "ff") {
+        form = `
+        <h4>🔥 Free Fire</h4>
+        <small>Top up Diamond cepat & aman</small>
+        <input placeholder="ID Player Free Fire">
+        <select>
+            <option>70 Diamond - Rp10.000</option>
+            <option>140 Diamond - Rp19.000</option>
+            <option>355 Diamond - Rp47.000</option>
+        </select>`;
+    }
+
+    if (game === "mlbb") {
+        form = `
+        <h4>⚔️ Mobile Legends</h4>
+        <small>Masukkan ID & Server dengan benar</small>
+        <input placeholder="ID MLBB">
+        <input placeholder="Server MLBB">
+        <select>
+            <option>86 Diamond - Rp20.000</option>
+            <option>172 Diamond - Rp38.000</option>
+            <option>257 Diamond - Rp55.000</option>
+        </select>`;
+    }
+
+    if (game === "hok") {
+        form = `
+        <h4>👑 Honor Of Kings</h4>
+        <small>Top up Token resmi</small>
+        <input placeholder="ID Player HOK">
+        <select>
+            <option>80 Token - Rp15.000</option>
+            <option>160 Token - Rp28.000</option>
+        </select>`;
+    }
+
+    if (game === "roblox via 5-7hari") {
+        form = `
+        <h4>🧱 Roblox</h4>
+        <small>Gunakan Username</small>
+        <input placeholder="Username Roblox">
+        <select>
+            <option>80 Robux - Rp15.000</option>
+            <option>160 Robux - Rp28.000</option>
+        </select>`;
+    }
+
+    if (game === "pubg") {
+        form = `
+        <h4>🔫 PUBG Mobile</h4>
+        <small>Top up UC PUBG</small>
+        <input placeholder="ID PUBG">
+        <select>
+            <option>60 UC - Rp15.000</option>
+            <option>180 UC - Rp40.000</option>
+        </select>`;
+    }
+
+    document.getElementById("formArea").innerHTML = form;
+}
+
+function bayar() {
+    if (selectedGame === "") {
+        alert("Pilih game dulu!");
+        return;
+    }
+
+    let status = document.getElementById("status");
+
+    status.innerHTML = `
+    <div class="status waiting">
+        ⏳ Menunggu pembayaran...
+        <br>Silakan transfer ke DANA Lewat hotelmurah.com
+    </div>`;
+
+    setTimeout(() => {
+        status.innerHTML = `
+        <div class="status success">
+            ✅ Payment Berhasil!
+            <br>Pesanan sedang diproses
+        </div>`;
+    }, 4000);
+}
+</script>
+
+</body>
+</html>
